@@ -1,0 +1,6 @@
+name = "landReferences"
+version = "0.1.0"
+defaultTargets = ["LandReferences"]
+
+[[lean_lib]]
+name = "LandReferences"
