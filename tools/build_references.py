@@ -75,6 +75,21 @@ PINS = [
     (8383, "specialPrice", r"здійснюється за ціною що дорівнює (нормативній грошовій оцінці) земельної ділянки для земель сільськогосподарського призначення", ("нормативній грошовій оцінці",), (61,)),
     (4663, "districtAdministrations", r"^(3) районні державні адміністрації на їхній території передають земельні ділянки із земель державної власності крім випадків визначених частинами четвертою і восьмою цієї статті у власність або у користування у межах (сіл селищ) для всіх потреб та за межами населених пунктів", ("3", "сіл селищ"), (3,)),
     (4681, "regionalAdministrations", r"^(5) обласні державні адміністрації на їхній території передають земельні ділянки із земель державної власності крім випадків визначених частинами третьою четвертою і восьмою цієї статті у власність або у користування у межах (міст) та за межами населених пунктів а також земельні ділянки (що не входять до складу певного району)", ("5", "міст", "що не входять до складу певного району"), (5,)),
+    (3655, "lrServitudeFormationRefersTo", r"що сформована відповідно до частини (третьої) статті (100) цього кодексу з метою встановлення земельного сервітуту", ("третьої", "100"), (100, 3)),
+    (3793, "lrServitudeTermsPart", r"^(3) (істотними умовами договору про встановлення земельного сервітуту) є", ("3", "істотними умовами договору про встановлення земельного сервітуту"), (3,)),
+    (3811, "lrServitudeFormationPart", r"^(4) у разі необхідності встановлення земельного сервітуту .* (допускається формування земельної ділянки)", ("4", "допускається формування земельної ділянки"), (4,)),
+    (3910, "lrAlienationExceptionRefersTo", r"крім випадків передбачених частиною (третьою) цієї статті$", ("третьою",), (3,)),
+    (3916, "lrLeasedPlotPart", r"^(3) земельна ділянка що перебуває в оренді (не може бути передана її власником)", ("3", "не може бути передана її власником"), (3,)),
+    (3934, "lrNoAlienationPart", r"^(5) право користування земельною ділянкою державної чи комунальної власності .* (не може бути відчужено)", ("5", "не може бути відчужено"), (5,)),
+    (4294, "lrPrivatisationPlotsReferTo", r"які підлягають приватизації відбувається в порядку визначеному частиною (першою) статті (128)", ("першою", "128"), (128, 1)),
+    (5155, "lrPartOneExcepts", r"^(1) продаж громадянам і юридичним особам земельних ділянок державної (крім земельних ділянок на яких розташовані об.?єкти які підлягають приватизації)", ("1", "крім земельних ділянок на яких розташовані об'єкти які підлягають приватизації"), (128, 1)),
+    (5239, "lrSameArticleRefersTo", r"здійснюється відповідно до порядку визначеного частиною (першою) цієї статті", ("першою",), (1,)),
+    (2686, "lrFormationExcepts", r"^5 формування земельних ділянок крім випадків визначених у частинах (шостій) (сьомій) цієї статті", ("шостій", "сьомій"), (6, 7)),
+    (2704, "lrPartSevenIsAbout", r"^(7) (винесення в натуру) на місцевість меж сформованої земельної ділянки", ("7", "винесення в натуру"), (7,)),
+    (7099, "lrDisputesOnlyCourt", r"^2 (виключно судом) вирішуються земельні спори з приводу володіння користування і розпорядження земельними ділянками що перебувають у власності громадян", ("виключно судом",), (2,)),
+    (7102, "lrDisputesCouncils", r"^3 (органи місцевого самоврядування) вирішують земельні спори .* щодо меж земельних ділянок що перебувають у власності і користуванні громадян", ("органи місцевого самоврядування",), (3,)),
+    (9364, "lrOperatorsWithAccess", r"^13 оператор газотранспортної системи (оператор газорозподільної системи) оператор газосховища", ("оператор газорозподільної системи",), (13,)),
+    (9397, "lrOperatorsWithoutProject", r"проведення оператором газотранспортної системи (оператором газосховища) оператором системи розподілу", ("оператором газосховища",), (14,)),
 ]
 # (name, wording on the softened line, the lines that must have it and no other)
 GUARDS = []
@@ -84,7 +99,7 @@ BLOCKS = [
     ("partSevenParagraphs", 1219, 1237, [1219, 1222, 1225, 1228, 1237]),
 ]
 
-EXPECTED_COUNTS = {'reference': 210, 'selfReference': 91, 'pin': 24}
+EXPECTED_COUNTS = {'reference': 210, 'selfReference': 91, 'pin': 39}
 EXPECTED_TALLIES = {'byKind': {'article': 69, 'bareArticle': 7, 'other': 20, 'part': 112, 'point': 2},
  'notInForce': [],
  'anchorMissing': [],
@@ -132,6 +147,23 @@ EXTRA_LEAN = [
     "/-- Article 122 gives state land to district administrations in part three and to regional",
     "ones in part five. The wording of both parts is pinned; what follows from it is left to a person. -/",
     "theorem state_land_is_divided_in_two_parts : districtAdministrations = [3] ∧ regionalAdministrations = [5] := by",
+    "  decide",
+    "",
+    "/-- Two references name «part three», where a part inserted later now stands; the rule they",
+    "mean has moved to parts four and five. -/",
+    "theorem references_left_behind_by_inserted_parts :",
+    "    lrServitudeFormationRefersTo = [100, 3] ∧ lrServitudeTermsPart = [3] ∧ lrServitudeFormationPart = [4] ∧",
+    "      lrAlienationExceptionRefersTo = lrLeasedPlotPart ∧ lrAlienationExceptionRefersTo ≠ lrNoAlienationPart := by",
+    "  decide",
+    "",
+    "/-- Plots under privatisation objects are sent to the part that excepts them. -/",
+    "theorem sent_to_the_part_that_excepts_them : lrPrivatisationPlotsReferTo = lrPartOneExcepts ∧ lrSameArticleRefersTo = [1] := by",
+    "  decide",
+    "",
+    "/-- Wordings of the linear read of the whole Code. -/",
+    "theorem linear_read_wordings :",
+    "    lrFormationExcepts.contains 7 = true ∧ lrPartSevenIsAbout = [7] ∧ lrDisputesOnlyCourt = [2] ∧ lrDisputesCouncils = [3] ∧",
+    "      lrOperatorsWithAccess = [13] ∧ lrOperatorsWithoutProject = [14] := by",
     "  decide",
     "",
 ]

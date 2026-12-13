@@ -373,6 +373,36 @@ def specialPrice : List Nat := [61]
 def districtAdministrations : List Nat := [3]
 /-- Line 4681: 5 / міст / що не входять до складу певного району. -/
 def regionalAdministrations : List Nat := [5]
+/-- Line 3655: третьої / 100. -/
+def lrServitudeFormationRefersTo : List Nat := [100, 3]
+/-- Line 3793: 3 / істотними умовами договору про встановлення земельного сервітуту. -/
+def lrServitudeTermsPart : List Nat := [3]
+/-- Line 3811: 4 / допускається формування земельної ділянки. -/
+def lrServitudeFormationPart : List Nat := [4]
+/-- Line 3910: третьою. -/
+def lrAlienationExceptionRefersTo : List Nat := [3]
+/-- Line 3916: 3 / не може бути передана її власником. -/
+def lrLeasedPlotPart : List Nat := [3]
+/-- Line 3934: 5 / не може бути відчужено. -/
+def lrNoAlienationPart : List Nat := [5]
+/-- Line 4294: першою / 128. -/
+def lrPrivatisationPlotsReferTo : List Nat := [128, 1]
+/-- Line 5155: 1 / крім земельних ділянок на яких розташовані об'єкти які підлягають приватизації. -/
+def lrPartOneExcepts : List Nat := [128, 1]
+/-- Line 5239: першою. -/
+def lrSameArticleRefersTo : List Nat := [1]
+/-- Line 2686: шостій / сьомій. -/
+def lrFormationExcepts : List Nat := [6, 7]
+/-- Line 2704: 7 / винесення в натуру. -/
+def lrPartSevenIsAbout : List Nat := [7]
+/-- Line 7099: виключно судом. -/
+def lrDisputesOnlyCourt : List Nat := [2]
+/-- Line 7102: органи місцевого самоврядування. -/
+def lrDisputesCouncils : List Nat := [3]
+/-- Line 9364: оператор газорозподільної системи. -/
+def lrOperatorsWithAccess : List Nat := [13]
+/-- Line 9397: оператором газосховища. -/
+def lrOperatorsWithoutProject : List Nat := [14]
 
 theorem reference_count : references.length = 210 := rfl
 theorem self_reference_count : selfReferences.length = 91 := rfl
@@ -445,6 +475,23 @@ theorem two_price_rules : generalPrice = [128] ∧ specialPrice = [61] := by
 /-- Article 122 gives state land to district administrations in part three and to regional
 ones in part five. The wording of both parts is pinned; what follows from it is left to a person. -/
 theorem state_land_is_divided_in_two_parts : districtAdministrations = [3] ∧ regionalAdministrations = [5] := by
+  decide
+
+/-- Two references name «part three», where a part inserted later now stands; the rule they
+mean has moved to parts four and five. -/
+theorem references_left_behind_by_inserted_parts :
+    lrServitudeFormationRefersTo = [100, 3] ∧ lrServitudeTermsPart = [3] ∧ lrServitudeFormationPart = [4] ∧
+      lrAlienationExceptionRefersTo = lrLeasedPlotPart ∧ lrAlienationExceptionRefersTo ≠ lrNoAlienationPart := by
+  decide
+
+/-- Plots under privatisation objects are sent to the part that excepts them. -/
+theorem sent_to_the_part_that_excepts_them : lrPrivatisationPlotsReferTo = lrPartOneExcepts ∧ lrSameArticleRefersTo = [1] := by
+  decide
+
+/-- Wordings of the linear read of the whole Code. -/
+theorem linear_read_wordings :
+    lrFormationExcepts.contains 7 = true ∧ lrPartSevenIsAbout = [7] ∧ lrDisputesOnlyCourt = [2] ∧ lrDisputesCouncils = [3] ∧
+      lrOperatorsWithAccess = [13] ∧ lrOperatorsWithoutProject = [14] := by
   decide
 
 end LandReferences.Generated

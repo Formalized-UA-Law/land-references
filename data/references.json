@@ -4367,6 +4367,169 @@
       "values": [
         5
       ]
+    },
+    {
+      "line": 3655,
+      "name": "lrServitudeFormationRefersTo",
+      "words": [
+        "третьої",
+        "100"
+      ],
+      "values": [
+        100,
+        3
+      ]
+    },
+    {
+      "line": 3793,
+      "name": "lrServitudeTermsPart",
+      "words": [
+        "3",
+        "істотними умовами договору про встановлення земельного сервітуту"
+      ],
+      "values": [
+        3
+      ]
+    },
+    {
+      "line": 3811,
+      "name": "lrServitudeFormationPart",
+      "words": [
+        "4",
+        "допускається формування земельної ділянки"
+      ],
+      "values": [
+        4
+      ]
+    },
+    {
+      "line": 3910,
+      "name": "lrAlienationExceptionRefersTo",
+      "words": [
+        "третьою"
+      ],
+      "values": [
+        3
+      ]
+    },
+    {
+      "line": 3916,
+      "name": "lrLeasedPlotPart",
+      "words": [
+        "3",
+        "не може бути передана її власником"
+      ],
+      "values": [
+        3
+      ]
+    },
+    {
+      "line": 3934,
+      "name": "lrNoAlienationPart",
+      "words": [
+        "5",
+        "не може бути відчужено"
+      ],
+      "values": [
+        5
+      ]
+    },
+    {
+      "line": 4294,
+      "name": "lrPrivatisationPlotsReferTo",
+      "words": [
+        "першою",
+        "128"
+      ],
+      "values": [
+        128,
+        1
+      ]
+    },
+    {
+      "line": 5155,
+      "name": "lrPartOneExcepts",
+      "words": [
+        "1",
+        "крім земельних ділянок на яких розташовані об'єкти які підлягають приватизації"
+      ],
+      "values": [
+        128,
+        1
+      ]
+    },
+    {
+      "line": 5239,
+      "name": "lrSameArticleRefersTo",
+      "words": [
+        "першою"
+      ],
+      "values": [
+        1
+      ]
+    },
+    {
+      "line": 2686,
+      "name": "lrFormationExcepts",
+      "words": [
+        "шостій",
+        "сьомій"
+      ],
+      "values": [
+        6,
+        7
+      ]
+    },
+    {
+      "line": 2704,
+      "name": "lrPartSevenIsAbout",
+      "words": [
+        "7",
+        "винесення в натуру"
+      ],
+      "values": [
+        7
+      ]
+    },
+    {
+      "line": 7099,
+      "name": "lrDisputesOnlyCourt",
+      "words": [
+        "виключно судом"
+      ],
+      "values": [
+        2
+      ]
+    },
+    {
+      "line": 7102,
+      "name": "lrDisputesCouncils",
+      "words": [
+        "органи місцевого самоврядування"
+      ],
+      "values": [
+        3
+      ]
+    },
+    {
+      "line": 9364,
+      "name": "lrOperatorsWithAccess",
+      "words": [
+        "оператор газорозподільної системи"
+      ],
+      "values": [
+        13
+      ]
+    },
+    {
+      "line": 9397,
+      "name": "lrOperatorsWithoutProject",
+      "words": [
+        "оператором газосховища"
+      ],
+      "values": [
+        14
+      ]
     }
   ],
   "guards": [],
@@ -4397,7 +4560,7 @@
   "counts": {
     "reference": 210,
     "selfReference": 91,
-    "pin": 24
+    "pin": 39
   },
   "tallies": {
     "byKind": {
