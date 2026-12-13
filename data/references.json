@@ -4344,6 +4344,29 @@
       "values": [
         61
       ]
+    },
+    {
+      "line": 4663,
+      "name": "districtAdministrations",
+      "words": [
+        "3",
+        "сіл селищ"
+      ],
+      "values": [
+        3
+      ]
+    },
+    {
+      "line": 4681,
+      "name": "regionalAdministrations",
+      "words": [
+        "5",
+        "міст",
+        "що не входять до складу певного району"
+      ],
+      "values": [
+        5
+      ]
     }
   ],
   "guards": [],
@@ -4374,7 +4397,7 @@
   "counts": {
     "reference": 210,
     "selfReference": 91,
-    "pin": 22
+    "pin": 24
   },
   "tallies": {
     "byKind": {

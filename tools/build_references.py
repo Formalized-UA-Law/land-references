@@ -73,6 +73,8 @@ PINS = [
     (9619, "borderNoCompensationStrip", r"на земельних ділянках шириною (\d+) (\d+) метрів уздовж лінії державного кордону україни", ("30", "50"), (30, 50)),
     (5251, "generalPrice", r"^8 ціна земельної ділянки визначається за (експертною грошовою оцінкою)", ("експертною грошовою оцінкою",), (128,)),
     (8383, "specialPrice", r"здійснюється за ціною що дорівнює (нормативній грошовій оцінці) земельної ділянки для земель сільськогосподарського призначення", ("нормативній грошовій оцінці",), (61,)),
+    (4663, "districtAdministrations", r"^(3) районні державні адміністрації на їхній території передають земельні ділянки із земель державної власності крім випадків визначених частинами четвертою і восьмою цієї статті у власність або у користування у межах (сіл селищ) для всіх потреб та за межами населених пунктів", ("3", "сіл селищ"), (3,)),
+    (4681, "regionalAdministrations", r"^(5) обласні державні адміністрації на їхній території передають земельні ділянки із земель державної власності крім випадків визначених частинами третьою четвертою і восьмою цієї статті у власність або у користування у межах (міст) та за межами населених пунктів а також земельні ділянки (що не входять до складу певного району)", ("5", "міст", "що не входять до складу певного району"), (5,)),
 ]
 # (name, wording on the softened line, the lines that must have it and no other)
 GUARDS = []
@@ -82,7 +84,7 @@ BLOCKS = [
     ("partSevenParagraphs", 1219, 1237, [1219, 1222, 1225, 1228, 1237]),
 ]
 
-EXPECTED_COUNTS = {'reference': 210, 'selfReference': 91, 'pin': 22}
+EXPECTED_COUNTS = {'reference': 210, 'selfReference': 91, 'pin': 24}
 EXPECTED_TALLIES = {'byKind': {'article': 69, 'bareArticle': 7, 'other': 20, 'part': 112, 'point': 2},
  'notInForce': [],
  'anchorMissing': [],
@@ -125,6 +127,11 @@ EXTRA_LEAN = [
     "/-- Part eight of article 128 prices the land by expert valuation; point 6-1 prices farm land",
     "by the normative one. -/",
     "theorem two_price_rules : generalPrice = [128] ∧ specialPrice = [61] := by",
+    "  decide",
+    "",
+    "/-- Article 122 gives state land to district administrations in part three and to regional",
+    "ones in part five. The wording of both parts is pinned; what follows from it is left to a person. -/",
+    "theorem state_land_is_divided_in_two_parts : districtAdministrations = [3] ∧ regionalAdministrations = [5] := by",
     "  decide",
     "",
 ]

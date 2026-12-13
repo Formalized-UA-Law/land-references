@@ -369,6 +369,10 @@ def borderNoCompensationStrip : List Nat := [30, 50]
 def generalPrice : List Nat := [128]
 /-- Line 8383: нормативній грошовій оцінці. -/
 def specialPrice : List Nat := [61]
+/-- Line 4663: 3 / сіл селищ. -/
+def districtAdministrations : List Nat := [3]
+/-- Line 4681: 5 / міст / що не входять до складу певного району. -/
+def regionalAdministrations : List Nat := [5]
 
 theorem reference_count : references.length = 210 := rfl
 theorem self_reference_count : selfReferences.length = 91 := rfl
@@ -436,6 +440,11 @@ theorem wide_strip_is_not_mirrored :
 /-- Part eight of article 128 prices the land by expert valuation; point 6-1 prices farm land
 by the normative one. -/
 theorem two_price_rules : generalPrice = [128] ∧ specialPrice = [61] := by
+  decide
+
+/-- Article 122 gives state land to district administrations in part three and to regional
+ones in part five. The wording of both parts is pinned; what follows from it is left to a person. -/
+theorem state_land_is_divided_in_two_parts : districtAdministrations = [3] ∧ regionalAdministrations = [5] := by
   decide
 
 end LandReferences.Generated
