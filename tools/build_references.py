@@ -71,6 +71,8 @@ PINS = [
     (2584, "borderStrip", r"земельні ділянки шириною (\d+) (\d+) метрів уздовж лінії державного кордону на суші .* і республікою білорусь шириною до (\d+) кілометрів$", ("30", "50", "2"), (30, 50, 2)),
     (1966, "borderForestStrip", r"^ґ лісовими насадженнями у межах земельних ділянок шириною (\d+) (\d+) метрів уздовж лінії державного кордону україни", ("30", "50"), (30, 50)),
     (9619, "borderNoCompensationStrip", r"на земельних ділянках шириною (\d+) (\d+) метрів уздовж лінії державного кордону україни", ("30", "50"), (30, 50)),
+    (5251, "generalPrice", r"^8 ціна земельної ділянки визначається за (експертною грошовою оцінкою)", ("експертною грошовою оцінкою",), (128,)),
+    (8383, "specialPrice", r"здійснюється за ціною що дорівнює (нормативній грошовій оцінці) земельної ділянки для земель сільськогосподарського призначення", ("нормативній грошовій оцінці",), (61,)),
 ]
 # (name, wording on the softened line, the lines that must have it and no other)
 GUARDS = []
@@ -80,7 +82,7 @@ BLOCKS = [
     ("partSevenParagraphs", 1219, 1237, [1219, 1222, 1225, 1228, 1237]),
 ]
 
-EXPECTED_COUNTS = {'reference': 210, 'selfReference': 91, 'pin': 20}
+EXPECTED_COUNTS = {'reference': 210, 'selfReference': 91, 'pin': 22}
 EXPECTED_TALLIES = {'byKind': {'article': 69, 'bareArticle': 7, 'other': 20, 'part': 112, 'point': 2},
  'notInForce': [],
  'anchorMissing': [],
@@ -118,6 +120,11 @@ EXTRA_LEAN = [
     "55 and point 27-1 speak of the 30-50 metres only. -/",
     "theorem wide_strip_is_not_mirrored :",
     "    borderStrip.take 2 = borderForestStrip ∧ borderStrip.take 2 = borderNoCompensationStrip ∧ borderStrip.length = 3 := by",
+    "  decide",
+    "",
+    "/-- Part eight of article 128 prices the land by expert valuation; point 6-1 prices farm land",
+    "by the normative one. -/",
+    "theorem two_price_rules : generalPrice = [128] ∧ specialPrice = [61] := by",
     "  decide",
     "",
 ]

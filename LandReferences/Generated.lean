@@ -365,6 +365,10 @@ def borderStrip : List Nat := [30, 50, 2]
 def borderForestStrip : List Nat := [30, 50]
 /-- Line 9619: 30 / 50. -/
 def borderNoCompensationStrip : List Nat := [30, 50]
+/-- Line 5251: експертною грошовою оцінкою. -/
+def generalPrice : List Nat := [128]
+/-- Line 8383: нормативній грошовій оцінці. -/
+def specialPrice : List Nat := [61]
 
 theorem reference_count : references.length = 210 := rfl
 theorem self_reference_count : selfReferences.length = 91 := rfl
@@ -427,6 +431,11 @@ theorem instalments_exceed_the_limit :
 55 and point 27-1 speak of the 30-50 metres only. -/
 theorem wide_strip_is_not_mirrored :
     borderStrip.take 2 = borderForestStrip ∧ borderStrip.take 2 = borderNoCompensationStrip ∧ borderStrip.length = 3 := by
+  decide
+
+/-- Part eight of article 128 prices the land by expert valuation; point 6-1 prices farm land
+by the normative one. -/
+theorem two_price_rules : generalPrice = [128] ∧ specialPrice = [61] := by
   decide
 
 end LandReferences.Generated

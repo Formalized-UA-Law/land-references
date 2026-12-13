@@ -4324,6 +4324,26 @@
         30,
         50
       ]
+    },
+    {
+      "line": 5251,
+      "name": "generalPrice",
+      "words": [
+        "експертною грошовою оцінкою"
+      ],
+      "values": [
+        128
+      ]
+    },
+    {
+      "line": 8383,
+      "name": "specialPrice",
+      "words": [
+        "нормативній грошовій оцінці"
+      ],
+      "values": [
+        61
+      ]
     }
   ],
   "guards": [],
@@ -4354,7 +4374,7 @@
   "counts": {
     "reference": 210,
     "selfReference": 91,
-    "pin": 20
+    "pin": 22
   },
   "tallies": {
     "byKind": {
