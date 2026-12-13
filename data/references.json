@@ -4252,6 +4252,78 @@
         3,
         50
       ]
+    },
+    {
+      "line": 5266,
+      "name": "instalmentLimitYears",
+      "words": [
+        "п'ять"
+      ],
+      "values": [
+        5
+      ]
+    },
+    {
+      "line": 8392,
+      "name": "instalmentYears",
+      "words": [
+        "10",
+        "30"
+      ],
+      "values": [
+        10,
+        30
+      ]
+    },
+    {
+      "line": 8401,
+      "name": "onlyPartSetAside",
+      "words": [
+        "сьомої",
+        "130"
+      ],
+      "values": [
+        7,
+        130
+      ]
+    },
+    {
+      "line": 2584,
+      "name": "borderStrip",
+      "words": [
+        "30",
+        "50",
+        "2"
+      ],
+      "values": [
+        30,
+        50,
+        2
+      ]
+    },
+    {
+      "line": 1966,
+      "name": "borderForestStrip",
+      "words": [
+        "30",
+        "50"
+      ],
+      "values": [
+        30,
+        50
+      ]
+    },
+    {
+      "line": 9619,
+      "name": "borderNoCompensationStrip",
+      "words": [
+        "30",
+        "50"
+      ],
+      "values": [
+        30,
+        50
+      ]
     }
   ],
   "guards": [],
@@ -4282,7 +4354,7 @@
   "counts": {
     "reference": 210,
     "selfReference": 91,
-    "pin": 14
+    "pin": 20
   },
   "tallies": {
     "byKind": {

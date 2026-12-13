@@ -353,6 +353,18 @@ def communalLeaseYears : List Nat := [5]
 def smallPond : List Nat := [3, 25]
 /-- Line 2149: 3 / 50. -/
 def largePond : List Nat := [3, 50]
+/-- Line 5266: п'ять. -/
+def instalmentLimitYears : List Nat := [5]
+/-- Line 8392: 10 / 30. -/
+def instalmentYears : List Nat := [10, 30]
+/-- Line 8401: сьомої / 130. -/
+def onlyPartSetAside : List Nat := [7, 130]
+/-- Line 2584: 30 / 50 / 2. -/
+def borderStrip : List Nat := [30, 50, 2]
+/-- Line 1966: 30 / 50. -/
+def borderForestStrip : List Nat := [30, 50]
+/-- Line 9619: 30 / 50. -/
+def borderNoCompensationStrip : List Nat := [30, 50]
 
 theorem reference_count : references.length = 210 := rfl
 theorem self_reference_count : selfReferences.length = 91 := rfl
@@ -404,6 +416,17 @@ theorem fifth_paragraph_is_named : paragraphsNamed = [4, 5] ∧ excludedParagrap
 
 /-- The conclusion is defined in the seventh paragraph and named as defined in the sixth. -/
 theorem conclusion_paragraph_differs : conclusionParagraphNamed ≠ conclusionParagraph := by
+  decide
+
+/-- Both terms of point 6-1 of section X are longer than the limit of part nine of article 128. -/
+theorem instalments_exceed_the_limit :
+    instalmentYears.all (fun y => instalmentLimitYears.all (fun m => decide (m < y))) = true := by
+  decide
+
+/-- Article 77 gives strips of 30-50 metres and, on two borders, of up to 2 kilometres; articles
+55 and point 27-1 speak of the 30-50 metres only. -/
+theorem wide_strip_is_not_mirrored :
+    borderStrip.take 2 = borderForestStrip ∧ borderStrip.take 2 = borderNoCompensationStrip ∧ borderStrip.length = 3 := by
   decide
 
 end LandReferences.Generated

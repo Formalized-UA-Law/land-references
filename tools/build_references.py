@@ -65,6 +65,12 @@ PINS = [
      ("п'ять",), (5,)),
     (2146, "smallPond", r"^а для малих річок струмків і потічків а також ставків площею менш як (\d+) гектари (\d+) метрів$", ("3", "25"), (3, 25)),
     (2149, "largePond", r"^б для середніх річок водосховищ на них водойм а також ставків площею понад (\d+) гектари (\d+) метрів$", ("3", "50"), (3, 50)),
+    (5266, "instalmentLimitYears", r"^9 розрахунки за придбання земельної ділянки можуть здійснюватися з розстроченням платежу за згодою сторін але не більше ніж на (\S+) років", ("п'ять",), (5,)),
+    (8392, "instalmentYears", r"строк розстрочення платежу становить щодо земель сільськогосподарського призначення (\d+) років щодо земель несільськогосподарського призначення (\d+) років", ("10", "30"), (10, 30)),
+    (8401, "onlyPartSetAside", r"^положення частини (\S+) статті (\d+) цього кодексу не поширюються на земельні ділянки які придбаваються відповідно до цього пункту$", ("сьомої", "130"), (7, 130)),
+    (2584, "borderStrip", r"земельні ділянки шириною (\d+) (\d+) метрів уздовж лінії державного кордону на суші .* і республікою білорусь шириною до (\d+) кілометрів$", ("30", "50", "2"), (30, 50, 2)),
+    (1966, "borderForestStrip", r"^ґ лісовими насадженнями у межах земельних ділянок шириною (\d+) (\d+) метрів уздовж лінії державного кордону україни", ("30", "50"), (30, 50)),
+    (9619, "borderNoCompensationStrip", r"на земельних ділянках шириною (\d+) (\d+) метрів уздовж лінії державного кордону україни", ("30", "50"), (30, 50)),
 ]
 # (name, wording on the softened line, the lines that must have it and no other)
 GUARDS = []
@@ -74,7 +80,7 @@ BLOCKS = [
     ("partSevenParagraphs", 1219, 1237, [1219, 1222, 1225, 1228, 1237]),
 ]
 
-EXPECTED_COUNTS = {'reference': 210, 'selfReference': 91, 'pin': 14}
+EXPECTED_COUNTS = {'reference': 210, 'selfReference': 91, 'pin': 20}
 EXPECTED_TALLIES = {'byKind': {'article': 69, 'bareArticle': 7, 'other': 20, 'part': 112, 'point': 2},
  'notInForce': [],
  'anchorMissing': [],
@@ -101,6 +107,17 @@ EXTRA_LEAN = [
     "",
     "/-- The conclusion is defined in the seventh paragraph and named as defined in the sixth. -/",
     "theorem conclusion_paragraph_differs : conclusionParagraphNamed ≠ conclusionParagraph := by",
+    "  decide",
+    "",
+    "/-- Both terms of point 6-1 of section X are longer than the limit of part nine of article 128. -/",
+    "theorem instalments_exceed_the_limit :",
+    "    instalmentYears.all (fun y => instalmentLimitYears.all (fun m => decide (m < y))) = true := by",
+    "  decide",
+    "",
+    "/-- Article 77 gives strips of 30-50 metres and, on two borders, of up to 2 kilometres; articles",
+    "55 and point 27-1 speak of the 30-50 metres only. -/",
+    "theorem wide_strip_is_not_mirrored :",
+    "    borderStrip.take 2 = borderForestStrip ∧ borderStrip.take 2 = borderNoCompensationStrip ∧ borderStrip.length = 3 := by",
     "  decide",
     "",
 ]
